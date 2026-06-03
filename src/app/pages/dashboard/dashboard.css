@@ -1,0 +1,35 @@
+table {
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+th,
+td {
+    text-align: left;
+}
+
+button {
+    margin-right: 5px;
+    cursor: pointer;
+    padding: 6px 12px;
+}
+
+input {
+    margin-right: 10px;
+    padding: 6px;
+}
+
+select {
+    margin-right: 10px;
+    padding: 6px;
+}
+
+.logoutCls{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}

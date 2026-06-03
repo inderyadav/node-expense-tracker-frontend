@@ -1,0 +1,84 @@
+<h2>Expense Dashboard 🔥</h2>
+
+<button (click)="logout()" class="logoutCls">
+  Logout
+</button>
+
+<form (ngSubmit)="addExpense()">
+
+  <input type="text" [(ngModel)]="title" name="title" placeholder="Title">
+
+  <input type="number" [(ngModel)]="amount" name="amount" placeholder="Amount">
+
+  <select [(ngModel)]="category" name="category">
+
+    <option value="">Select Category</option>
+
+    <option value="Food">Food</option>
+    <option value="Travel">Travel</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Bills">Bills</option>
+
+  </select>
+
+  <button type="submit">
+
+    {{ isEditMode ? 'Update Expense' : 'Add Expense' }}
+
+  </button>
+
+</form>
+
+<hr>
+
+<h3>Expense List</h3>
+
+<div *ngIf="expenseService.expenses().length === 0">
+
+  <h4>No expenses found 😢</h4>
+
+</div>
+
+<table *ngIf="expenseService.expenses().length > 0" border="1" cellpadding="10" width="100%">
+
+  <thead>
+
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Amount</th>
+      <th>Category</th>
+      <th>Actions</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let expense of expenseService.expenses(); let i = index">
+
+      <td>{{ i + 1 }}</td>
+
+      <td>{{ expense.title }}</td>
+
+      <td>₹{{ expense.amount }}</td>
+
+      <td>{{ expense.category }}</td>
+
+      <td>
+
+        <button (click)="editExpense(expense)">
+          Edit
+        </button>
+
+        <button (click)="deleteExpense(expense._id)">
+          Delete
+        </button>
+
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
