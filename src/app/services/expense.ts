@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +16,7 @@ export class Expense {
   addExpense(payload: any) {
 
     return this.http.post(
-      'http://localhost:3000/expenses',
+      '${environment.apiUrl}/expenses',
       payload
     );
   }
@@ -23,7 +24,7 @@ export class Expense {
   updateExpense(id: string, payload: any) {
 
     return this.http.put(
-      `http://localhost:3000/expenses/${id}`,
+      `${environment.apiUrl}/expenses/${id}`,
       payload
     );
   }
@@ -31,7 +32,7 @@ export class Expense {
   loadExpenses() {
 
     this.http.get<any[]>(
-      'http://localhost:3000/expenses'
+      '${environment.apiUrl}/expenses'
     ).subscribe(res => {
       this.expenses.set(res);
     });
@@ -40,7 +41,7 @@ export class Expense {
   deleteExpense(id: string) {
 
     return this.http.delete(
-      `http://localhost:3000/expenses/${id}`
+      `${environment.apiUrl}/expenses/${id}`
     );
   }
 }

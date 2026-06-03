@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-register',
@@ -21,7 +22,7 @@ export class Register {
 
   register() {
 
-    this.http.post('http://localhost:3000/auth/register', {
+    this.http.post(`${environment.apiUrl}/auth/register`, {
       email: this.email,
       password: this.password
     }).subscribe(() => {

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -18,7 +19,7 @@ export class Login {
   constructor(private http: HttpClient, private router: Router){}
 
   login(){
-    this.http.post('http://localhost:3000/auth/login', {
+    this.http.post(`${environment.apiUrl}/auth/login`, {
       email: this.email,
       password: this.password
     }).subscribe((res: any) => {
