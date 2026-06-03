@@ -16,7 +16,7 @@ export class Expense {
   addExpense(payload: any) {
 
     return this.http.post(
-      '${environment.apiUrl}/expenses',
+      `${environment.apiUrl}/expenses`,
       payload
     );
   }
