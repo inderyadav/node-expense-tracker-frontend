@@ -1,59 +1,101 @@
-# ExpenseFrontend
+# Expense Tracker - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+An Angular-based frontend application for managing and tracking daily expenses. The application provides a simple interface where users can log in and manage their expenses.
 
-## Development server
+## 🚀 Features
 
-To start a local development server, run:
+* User login and authentication
+* Expense dashboard
+* Add new expenses
+* View expense list
+* Update expenses
+* Delete expenses
+* Logout functionality
+* Integration with a Node.js and Express backend API
 
-```bash
-ng serve
-```
+## 🛠 Tech Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+* Angular
+* TypeScript
+* Angular HttpClient
+* Angular Signals
+* RxJS
+* HTML & CSS
 
-## Code scaffolding
+## ⚙️ Installation
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### 1. Clone the repository
 
 ```bash
-ng build
+git clone https://github.com/inderyadav/node-expense-tracker-frontend.git
+cd node-expense-tracker-frontend
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 2. Install dependencies
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
+### 3. Configure the Backend API
 
-For end-to-end (e2e) testing, run:
+Update the API URL in the environment file:
+
+```text
+src/environments/environment.ts
+```
+
+Example:
+
+```ts
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:3000'
+};
+```
+
+Make sure the backend server is running before starting the frontend application.
+
+### 4. Start the application
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The application will be available at:
 
-## Additional Resources
+```text
+http://localhost:4200
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 📁 Project Structure
+
+```text
+expense-frontend/
+├── src/
+│   ├── app/
+│   ├── environments/
+│   └── ...
+├── angular.json
+├── package.json
+└── README.md
+```
+
+## 🔗 Backend Repository
+
+This frontend application works with the Node.js and Express backend:
+
+https://github.com/inderyadav/node-expense-tracker-backend
+
+## 🚀 Future Improvements
+
+* User registration screen
+* Password encryption and improved authentication
+* Expense categories and filtering
+* Charts and expense analytics
+* Responsive UI improvements
+* Form validation and error handling
+
+## 📄 License
+
+This project was created for learning and practice purposes.
